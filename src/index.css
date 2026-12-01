@@ -1,0 +1,591 @@
+@import "tailwindcss";
+
+@layer base {
+  :root,
+  [data-theme="dark"] {
+    --bg-primary: #050d18;
+    --bg-secondary: #091827;
+    --bg-card: #0b1b2a;
+    --bg-input: #071321;
+
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+
+    --border-color: #243649;
+    --accent-primary: #f5b632;
+    --accent-hover: #e6a51f;
+
+    --success: #22c55e;
+    --danger: #ef4444;
+
+    --shadow-color: rgba(0, 0, 0, 0.35);
+
+    --color-bg-primary: #050D18;
+    --color-bg-secondary: #0B1725;
+    --color-gold-primary: #F5B942;
+    --color-gold-secondary: #E9A52D;
+    --color-text-primary: #FFFFFF;
+    --color-text-secondary: #D1D5DB;
+  }
+
+  [data-theme="light"],
+  html.light {
+    --bg-primary: #f5f7fb;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --bg-input: #f1f5f9;
+
+    --text-primary: #172033;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+
+    --border-color: #dbe2ea;
+    --accent-primary: #d99a13;
+    --accent-hover: #bd8108;
+
+    --success: #15803d;
+    --danger: #dc2626;
+
+    --shadow-color: rgba(15, 23, 42, 0.10);
+
+    --color-bg-primary: #f5f7fb;
+    --color-bg-secondary: #ffffff;
+    --color-gold-primary: #d99a13;
+    --color-gold-secondary: #bd8108;
+    --color-text-primary: #172033;
+    --color-text-secondary: #475569;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    max-width: 100vw;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary);
+  }
+
+  p, span, label {
+    color: inherit;
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* Custom Semantic Helpers */
+.card {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+.secondary-text {
+  color: var(--text-secondary);
+}
+
+.muted-text {
+  color: var(--text-muted);
+}
+
+/* Custom Typography Utilities */
+.font-display {
+  font-family: 'Cinzel', serif;
+}
+
+.font-serif-title {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-script {
+  font-family: 'Caveat', cursive;
+}
+
+.font-body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Golden Gradients & Glow Effects */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #F5B942 0%, #FDE047 50%, #E9A52D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-bg {
+  background: linear-gradient(135deg, #F5B942 0%, #E9A52D 100%);
+}
+
+.gold-glow {
+  box-shadow: 0 0 25px rgba(245, 185, 66, 0.25);
+}
+
+.gold-border-glow {
+  box-shadow: 0 0 15px rgba(245, 185, 66, 0.3), inset 0 0 15px rgba(245, 185, 66, 0.1);
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+  border: 1px solid rgba(245, 185, 66, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* =========================================================
+   LIGHT MODE COMPREHENSIVE GLOBAL THEME SYSTEM
+   ========================================================= */
+
+[data-theme="light"] body,
+html.light body,
+[data-theme="light"] .bg-\[\#050D18\],
+[data-theme="light"] .bg-\[\#040D1A\],
+[data-theme="light"] .bg-\[\#030810\],
+[data-theme="light"] .bg-\[\#050A12\],
+[data-theme="light"] .bg-\[\#070B14\],
+[data-theme="light"] .bg-\[\#050D18\]\/95,
+[data-theme="light"] .bg-\[\#050D18\]\/90,
+[data-theme="light"] .bg-\[\#050D18\]\/80,
+[data-theme="light"] .bg-\[\#050D18\]\/70,
+[data-theme="light"] [class*="min-h-screen"].bg-\[\#050D18\],
+[data-theme="light"] [class*="min-h-screen"].bg-\[\#040D1A\],
+[data-theme="light"] [class*="min-h-screen"].bg-\[\#070B14\],
+[data-theme="light"] [class*="min-h-screen"].bg-\[\#030810\] {
+  background-color: var(--bg-primary) !important;
+}
+
+/* Header, Navbar & Sidebar in Light Mode */
+[data-theme="light"] header,
+[data-theme="light"] nav:not(.sidebar-nav):not([data-board]),
+[data-theme="light"] aside,
+[data-theme="light"] .sidebar-container {
+  background-color: var(--bg-secondary) !important;
+  border-color: var(--border-color) !important;
+  box-shadow: 0 1px 3px 0 var(--shadow-color) !important;
+}
+
+/* Cards & Surface Panels in Light Mode */
+[data-theme="light"] .bg-\[\#071827\],
+[data-theme="light"] .bg-\[\#0B1725\],
+[data-theme="light"] .bg-\[\#061522\],
+[data-theme="light"] .bg-\[\#061423\],
+[data-theme="light"] .bg-\[\#070D16\],
+[data-theme="light"] .bg-\[\#071322\],
+[data-theme="light"] .bg-\[\#071727\],
+[data-theme="light"] .bg-\[\#071829\],
+[data-theme="light"] .bg-\[\#08121E\],
+[data-theme="light"] .bg-\[\#0A121E\],
+[data-theme="light"] .bg-\[\#0A2239\],
+[data-theme="light"] .bg-\[\#0c1f36\],
+[data-theme="light"] .bg-slate-900,
+[data-theme="light"] .bg-slate-950,
+[data-theme="light"] .bg-\[\#071827\]\/90,
+[data-theme="light"] .bg-\[\#071827\]\/80,
+[data-theme="light"] .bg-\[\#0B1725\]\/90,
+[data-theme="light"] .bg-\[\#0B1725\]\/80,
+[data-theme="light"] .bg-\[\#061522\]\/90,
+[data-theme="light"] .bg-\[\#061522\]\/80,
+[data-theme="light"] .bg-slate-900\/90,
+[data-theme="light"] .bg-slate-900\/80,
+[data-theme="light"] .bg-slate-900\/60 {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+  box-shadow: 0 4px 16px -1px var(--shadow-color), 0 2px 4px -2px var(--shadow-color) !important;
+}
+
+/* Subtle Nested Sub-cards, Inputs & Feed Items */
+[data-theme="light"] .bg-\[\#050D18\]\/90,
+[data-theme="light"] .bg-\[\#050D18\]\/80,
+[data-theme="light"] .bg-\[\#050D18\]\/70,
+[data-theme="light"] .bg-\[\#050D18\]\/50,
+[data-theme="light"] .bg-slate-800,
+[data-theme="light"] .bg-slate-800\/80,
+[data-theme="light"] .bg-slate-800\/50,
+[data-theme="light"] .bg-white\/5,
+[data-theme="light"] .bg-white\/10,
+[data-theme="light"] .bg-white\/\[0\.03\],
+[data-theme="light"] .bg-white\/\[0\.04\],
+[data-theme="light"] .bg-white\/\[0\.02\] {
+  background-color: var(--bg-input) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* Dark Gradient Card Overrides in Light Mode */
+[data-theme="light"] div[class*="from-\[\#0"]:not([class*="from-\[\#F5B942\]"]):not(.video-modal-container *):not(#bharatverse-video-modal *):not([class*="ASHTAPADA"] *),
+[data-theme="light"] div[class*="from-slate-900"]:not(.video-modal-container *),
+[data-theme="light"] section[class*="from-\[\#0"]:not([class*="from-\[\#F5B942\]"]):not(.hero-section) {
+  background: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* Dropdown menus & Popups in Light Mode */
+[data-theme="light"] [role="menu"],
+[data-theme="light"] .shadow-2xl.bg-\[\#071827\],
+[data-theme="light"] div[ref="profileRef"] > div,
+[data-theme="light"] div[ref="notifRef"] > div {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Inputs & Form Elements in Light Mode */
+[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+[data-theme="light"] select,
+[data-theme="light"] textarea {
+  background-color: var(--bg-input) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="light"] input::placeholder,
+[data-theme="light"] textarea::placeholder {
+  color: var(--text-muted) !important;
+}
+
+[data-theme="light"] input:focus,
+[data-theme="light"] select:focus,
+[data-theme="light"] textarea:focus {
+  border-color: var(--accent-primary) !important;
+}
+
+/* Typography in Light Mode */
+[data-theme="light"] .text-white:not(.keep-white):not(.video-modal-container *):not(#bharatverse-video-modal *):not(.auth-required-alert *):not([class*="ASHTAPADA"] *):not(button[class*="bg-red-"] *):not(button[class*="bg-rose-"] *):not(.bg-red-500 *):not(.bg-red-600 *):not(.bg-rose-500 *):not(.bg-rose-600 *):not(.bg-emerald-600 *):not(.bg-emerald-500 *):not(.bg-blue-600 *):not(.bg-purple-600 *),
+[data-theme="light"] .text-slate-100,
+[data-theme="light"] .text-slate-200,
+[data-theme="light"] .text-gray-100,
+[data-theme="light"] .text-gray-200,
+[data-theme="light"] .text-neutral-100 {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] .text-slate-300,
+[data-theme="light"] .text-gray-300,
+[data-theme="light"] .text-\[\#D1D5DB\] {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="light"] .text-slate-400,
+[data-theme="light"] .text-gray-400,
+[data-theme="light"] .text-\[\#9CA3AF\] {
+  color: var(--text-muted) !important;
+}
+
+/* Border Overrides in Light Mode */
+[data-theme="light"] .border-white\/5,
+[data-theme="light"] .border-white\/10,
+[data-theme="light"] .border-white\/20,
+[data-theme="light"] .border-slate-800,
+[data-theme="light"] .border-slate-700,
+[data-theme="light"] .border-slate-700\/50,
+[data-theme="light"] .divide-white\/5,
+[data-theme="light"] .divide-white\/10,
+[data-theme="light"] .divide-slate-800 {
+  border-color: var(--border-color) !important;
+}
+
+/* Hover States in Light Mode */
+[data-theme="light"] .hover\:bg-white\/5:hover,
+[data-theme="light"] .hover\:bg-white\/10:hover,
+[data-theme="light"] .hover\:bg-slate-800:hover {
+  background-color: #f1f5f9 !important;
+}
+
+[data-theme="light"] .hover\:text-white:hover {
+  color: var(--text-primary) !important;
+}
+
+/* Golden Heritage Accents in Light Mode */
+[data-theme="light"] .text-\[\#F5B942\] {
+  color: var(--accent-primary) !important;
+}
+
+[data-theme="light"] .border-\[\#F5B942\]\/30,
+[data-theme="light"] .border-\[\#F5B942\]\/35,
+[data-theme="light"] .border-\[\#F5B942\]\/40,
+[data-theme="light"] .border-\[\#F5B942\]\/60 {
+  border-color: rgba(217, 154, 19, 0.45) !important;
+}
+
+/* Active navigation item stays gold with crisp dark navy text */
+[data-theme="light"] .bg-gradient-to-r.from-\[\#F5B942\].to-\[\#E9A52D\],
+[data-theme="light"] .bg-\[\#F5B942\] {
+  background: linear-gradient(to right, #F5B942, #E9A52D) !important;
+  color: #050D18 !important;
+}
+
+[data-theme="light"] .bg-gradient-to-r.from-\[\#F5B942\].to-\[\#E9A52D\] *,
+[data-theme="light"] .bg-\[\#F5B942\] * {
+  color: #050D18 !important;
+}
+
+/* =========================================================
+   PROTECTED COLORFUL AND CINEMATIC ELEMENTS
+   ========================================================= */
+
+/* 1. Red Danger & Error Action Buttons & Badges */
+[data-theme="light"] .bg-red-500,
+[data-theme="light"] .bg-red-600,
+[data-theme="light"] .bg-rose-500,
+[data-theme="light"] .bg-rose-600,
+[data-theme="light"] button[class*="bg-red-"],
+[data-theme="light"] button[class*="bg-rose-"] {
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .bg-red-500 *,
+[data-theme="light"] .bg-red-600 *,
+[data-theme="light"] .bg-rose-500 *,
+[data-theme="light"] .bg-rose-600 *,
+[data-theme="light"] button[class*="bg-red-"] *,
+[data-theme="light"] button[class*="bg-rose-"] * {
+  color: #ffffff !important;
+}
+
+/* 2. Emerald, Blue, Purple Solid Buttons & Badges */
+[data-theme="light"] .bg-emerald-600,
+[data-theme="light"] .bg-emerald-600 *,
+[data-theme="light"] .bg-emerald-500,
+[data-theme="light"] .bg-emerald-500 *,
+[data-theme="light"] .bg-blue-600,
+[data-theme="light"] .bg-blue-600 *,
+[data-theme="light"] .bg-purple-600,
+[data-theme="light"] .bg-purple-600 * {
+  color: #ffffff !important;
+}
+
+/* 3. Chaturanga & Board Game Elements */
+[data-theme="light"] .chaturanga-board,
+[data-theme="light"] [class*="ASHTAPADA"] {
+  background: linear-gradient(to bottom, #3a2216, #24130c, #1a0e08) !important;
+}
+
+[data-theme="light"] [class*="ASHTAPADA"] span.text-white,
+[data-theme="light"] [class*="ASHTAPADA"] .text-white {
+  color: #ffffff !important;
+}
+
+[data-theme="light"] [class*="ASHTAPADA"] .text-\[\#1a1410\] {
+  color: #1a1410 !important;
+}
+
+/* 4. Cinematic Video Modal Overlay & Player */
+[data-theme="light"] #bharatverse-video-modal,
+[data-theme="light"] .video-modal-container {
+  background-color: #071827 !important;
+  border-color: rgba(245, 185, 66, 0.4) !important;
+}
+
+[data-theme="light"] #bharatverse-video-modal *,
+[data-theme="light"] .video-modal-container * {
+  color: inherit;
+}
+
+[data-theme="light"] #bharatverse-video-modal .text-white,
+[data-theme="light"] .video-modal-container .text-white {
+  color: #ffffff !important;
+}
+
+[data-theme="light"] #bharatverse-video-modal .text-\[\#D1D5DB\],
+[data-theme="light"] .video-modal-container .text-\[\#D1D5DB\] {
+  color: #D1D5DB !important;
+}
+
+[data-theme="light"] #bharatverse-video-modal .text-\[\#9CA3AF\],
+[data-theme="light"] .video-modal-container .text-\[\#9CA3AF\] {
+  color: #9CA3AF !important;
+}
+
+[data-theme="light"] #bharatverse-video-modal .text-\[\#F5B942\],
+[data-theme="light"] .video-modal-container .text-\[\#F5B942\] {
+  color: #F5B942 !important;
+}
+
+/* 5. Hero Section Heritage Overlay in Light Mode */
+[data-theme="light"] .hero-section {
+  background-image: linear-gradient(90deg, rgba(245, 247, 251, 0.94) 0%, rgba(245, 247, 251, 0.82) 42%, rgba(245, 247, 251, 0.20) 100%), url('/assets/hero-temple-bg.png') !important;
+}
+
+[data-theme="light"] .hero-vignette {
+  background: linear-gradient(to top, #f5f7fb, transparent) !important;
+}
+
+/* 6. Feature Cards Image Overlay in Light Mode */
+[data-theme="light"] .feature-card-overlay {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.72) 45%, rgba(255, 255, 255, 0.15) 100%) !important;
+}
+
+[data-theme="light"] .feature-card-btn {
+  background-color: #ffffff !important;
+  border-color: var(--accent-primary) !important;
+}
+
+/* 7. Red Sign-In Required Security Alert */
+.auth-required-alert {
+  background: rgba(100, 20, 25, 0.22);
+  border: 1px solid #dc4545;
+  border-radius: 16px;
+  padding: 16px;
+  color: #ffffff;
+}
+
+.auth-required-alert .alert-icon {
+  color: #ff5252;
+}
+
+.auth-required-alert h3 {
+  color: #ff6262;
+}
+
+.auth-required-alert p {
+  color: #ffc4c4;
+}
+
+.auth-required-alert .close-btn {
+  color: #ff7777;
+}
+
+[data-theme="light"] .auth-required-alert {
+  background: rgba(100, 20, 25, 0.12) !important;
+  border-color: #dc4545 !important;
+  color: #172033 !important;
+}
+
+[data-theme="light"] .auth-required-alert .alert-icon {
+  color: #dc2626 !important;
+}
+
+[data-theme="light"] .auth-required-alert h3 {
+  color: #b91c1c !important;
+}
+
+[data-theme="light"] .auth-required-alert p {
+  color: #7f1d1d !important;
+}
+
+[data-theme="light"] .auth-required-alert .close-btn {
+  color: #dc2626 !important;
+}
+
+/* BharatVerse Leaflet Map Custom Styling */
+.leaflet-popup-content-wrapper {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 14px !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  line-height: inherit !important;
+}
+
+.leaflet-popup-tip {
+  background: #050D18 !important;
+  border: 1px solid rgba(245, 185, 66, 0.35) !important;
+}
+
+.leaflet-container {
+  font-family: inherit !important;
+  background-color: #07172b !important;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  color: #F5B942 !important;
+  top: 8px !important;
+  right: 8px !important;
+  width: 22px !important;
+  height: 22px !important;
+  background: rgba(5, 13, 24, 0.8) !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 14px !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+}
+
+.leaflet-container a.leaflet-popup-close-button:hover {
+  background: #F5B942 !important;
+  color: #050D18 !important;
+  border-color: #F5B942 !important;
+}
+
+.heritage-custom-pin:hover > div {
+  transform: scale(1.25) !important;
+}
+
+/* BharatVerse Google Maps Custom Dark InfoWindow Styling */
+.gm-style-iw-c {
+  background-color: #050D18 !important;
+  border: 1px solid rgba(245, 185, 66, 0.45) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.9) !important;
+  padding: 0 !important;
+}
+
+.gm-style-iw-d {
+  overflow: hidden !important;
+  max-width: 250px !important;
+  padding: 0 !important;
+}
+
+.gm-style-iw-tc::after {
+  background-color: #050D18 !important;
+}
+
+.gm-ui-hover-effect {
+  color: #F5B942 !important;
+  top: 6px !important;
+  right: 6px !important;
+  width: 22px !important;
+  height: 22px !important;
+  background: rgba(5, 13, 24, 0.75) !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.2s ease !important;
+}
+
+.gm-ui-hover-effect:hover {
+  background: #F5B942 !important;
+  color: #050D18 !important;
+}
+
+.gm-ui-hover-effect span {
+  filter: invert(1) brightness(2) !important;
+}
